@@ -1,33 +1,38 @@
 #include "stack.h"
 #include <iostream>
-#include <string>
+#include "hanoi.cpp"
 
 using namespace std;
 
 int main() {
-    Stack<int> stack;
-    stack.init(0);
+    int n;
+    cout << "Digite o número de discos (1 a 10): ";
+    cin >> n;
 
-    std::cout << "Empilhando: 5, 10, 15\n";
-    stack.push(5);
-    stack.push(10);
-    stack.push(15);
-
-    int value = 0;
-    if (stack.peek(&value)) {
-        std::cout << "Topo atual: " << value << "\n";
+    if (n < 1 || n > 10) {
+        cout << "Número inválido. Deve estar entre 1 e 10.\n";
+        return 1;
     }
 
-    std::cout << "Desempilhando...\n";
-    while (stack.pop(&value)) {
-        std::cout << "Removeu: " << value << "\n";
+    Stack<int> A, B, C;
+    A.init(0);
+    B.init(0);
+    C.init(0);
+
+    // Inicializa a pilha A com os discos
+    for (int i = n; i >= 1; i--) {
+        A.push(i);
     }
 
-    if (!stack.pop(&value)) {
-        std::cout << "Underflow: pilha vazia.\n";
-    }
+    int movimentos = 0;
+    print_state(A, B, C);
+    hanoi(n, A, C, B, "A", "C", "B", movimentos);
 
-    stack.destroy();
+    cout << "Total de movimentos: " << movimentos << "\n";
+
+    A.destroy();
+    B.destroy();
+    C.destroy();
 
     return 0;
 }
